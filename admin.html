@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唯校中心 預約後台</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:#2B1418;background:#fff}
+header{background:#5E1D28;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+h1{font-size:20px;margin:0}main{padding:24px;max-width:1280px;margin:auto}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid #94747A;border-radius:4px;background:#fff}
+button{padding:9px 20px;border:0;border-radius:4px;background:#C4161D;color:#fff;font-weight:700;cursor:pointer;min-height:44px}
+button.q{background:#fff;color:#A81219;border:2px solid #C4161D}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #F68712;outline-offset:2px}
+.login{max-width:360px;margin:72px auto;display:grid;gap:16px}label{display:grid;gap:4px}
+.err{color:#A81219;font-weight:700;margin:0}.bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}.bar>*{flex:1 1 200px}.bar button{flex:0 0 auto}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:1080px}th,td:nth-child(-n+4),td:nth-child(7){white-space:nowrap}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E5CDC8;vertical-align:top}th{background:#FDF1EE}
+td button{padding:4px 14px;white-space:nowrap}dialog{border:0;border-radius:8px;padding:24px;width:min(760px,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:#2B141899}
+dl{display:grid;grid-template-columns:120px 1fr;gap:6px 16px;margin:16px 0}dt{color:#6E4B50}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.edit{display:grid;gap:14px;border-top:2px solid #5E1D28;padding-top:16px}.row{display:flex;gap:12px;flex-wrap:wrap}
+</style></head><body>
+<header><h1>唯校中心 預約後台</h1><div id="who" hidden><span id="name"></span> <button class="q" id="out">登出</button></div></header>
+<form class="login" id="login"><label>姓名<input id="u" autocomplete="name" required maxlength="30"></label><label>密碼<input id="p" type="password" autocomplete="current-password" required></label><p class="err" id="lerr" role="alert" hidden></p><button id="lbtn">登入</button></form>
+<main id="app" hidden>
+<div class="bar"><input id="s" type="search" placeholder="搜尋公司、編號、型號、序號" aria-label="搜尋"><select id="f" aria-label="依狀態篩選"></select><button class="q" id="re">重新整理</button></div>
+<p id="cnt" role="status"></p><p class="err" id="aerr" role="alert" hidden></p>
+<div class="scroll"><table><thead><tr><th>預約編號</th><th>委託編號</th><th>狀態</th><th>服務類型</th><th>公司</th><th>儀器</th><th>建立日期</th><th>更新</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt" style="margin:0"></h2><dl id="dd"></dl>
+<form class="edit" id="ed"><label>狀態<select id="st"></select></label><label>委託編號（例如 SV-2612-R001）<input id="cm" maxlength="20"></label><label>內部備註（客戶看不到）<textarea id="me" rows="3" maxlength="2000"></textarea></label><label id="ntw" hidden style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="nt" style="width:20px;height:20px;margin:0;flex:none"><span>寄信通知客戶（<span id="nte"></span>）</span></label><p class="err" id="eerr" role="alert" hidden></p><div class="row"><button id="sv">儲存</button><button type="button" class="q" id="cl">關閉</button></div></form></dialog>
+<script src="config.js"></script>
+<script>
+var T='',R=[],cur=null,$=function(i){return document.getElementById(i)};
+function call(fn,args,ok,bad){fetch(window.SMILVER_API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:fn,args:args})}).then(function(r){return r.json()}).then(function(r){if(r.ok)return ok(r.value);var m=r.message||'系統暫時無法處理，請稍後再試。';if(m.indexOf('登入已過期')===0){show(false);err('lerr','登入已過期，請重新登入。');if($('dlg').open)$('dlg').close()}else bad(m)},function(){bad('連線失敗，請檢查網路後再試一次。')})}
+function err(i,m){$(i).textContent=m||'';$(i).hidden=!m}
+function show(on){$('app').hidden=$('who').hidden=!on;$('login').hidden=on;if(!on){T='';R=[];$('tb').replaceChildren();$('p').value=''}}
+function el(t,x){var e=document.createElement(t);if(x!=null)e.textContent=x;return e}
+$('login').onsubmit=function(e){e.preventDefault();err('lerr');$('lbtn').disabled=true;call('adminLogin',[$('p').value,$('u').value],function(r){$('lbtn').disabled=false;if(!r.ok)return err('lerr',r.error);T=r.token;$('name').textContent=r.name;$('f').replaceChildren(new Option('全部狀態',''));$('st').replaceChildren();r.stages.forEach(function(s){$('f').add(new Option(s,s));$('st').add(new Option(s,s))});show(true);$('p').value='';load()},function(m){$('lbtn').disabled=false;err('lerr',m)})};
+$('out').onclick=function(){call('adminLogout',[T],function(){},function(){});show(false)};
+function load(){$('re').disabled=true;err('aerr');$('cnt').textContent='讀取中…';call('adminList',[T],function(r){$('re').disabled=false;R=r;draw()},function(m){$('re').disabled=false;$('cnt').textContent='';err('aerr',m)})}
+$('re').onclick=load;$('s').oninput=$('f').onchange=draw;
+function draw(){var q=$('s').value.trim().toLowerCase(),f=$('f').value,L=R.filter(function(r){return(!f||r['狀態']===f)&&(!q||['預約編號','委託編號','客戶代碼','客戶填寫代碼','服務類型','公司名稱','聯絡人','儀器名稱','廠牌','型號','序號'].some(function(k){return r[k].toLowerCase().indexOf(q)>=0}))});$('cnt').textContent=L.length?'共 '+L.length+' 筆':(R.length?'沒有符合的預約。':'目前沒有預約。');
+$('tb').replaceChildren.apply($('tb'),L.map(function(r){var tr=el('tr');[r['預約編號'],r['委託編號'],r['狀態'],r['服務類型']||'送件校正',r['公司名稱'],[r['廠牌'],r['型號'],r['儀器名稱']].join(' ').trim(),r['建立時間'].slice(0,10),r['更新人員']+' '+r['更新時間'].slice(5,16)].forEach(function(x){tr.append(el('td',x))});var b=el('button','開啟');b.setAttribute('aria-label','開啟 '+r['預約編號']);b.onclick=function(){open_(r)};var td=el('td');td.append(b);tr.append(td);return tr}))}
+function open_(r){cur=r;err('eerr');$('dt').textContent=r['預約編號']+'　'+r['公司名稱'];var o=[];['服務類型','客戶代碼','客戶填寫代碼','聯絡人','電話','Email','地址','儀器名稱','廠牌','型號','序號','數量','校正項目','校正點或範圍','合格判定','允收標準','判定規則','建議再校日期','送件方式','備註','完成日期'].forEach(function(k){if(r[k])o.push(el('dt',k),el('dd',r[k]))});if(r['附件']){var d=el('dd');r['附件'].split('\n').forEach(function(u,i){if(/^https:\/\/(drive|docs)\.google\.com\//.test(u)){var a=el('a','附件 '+(i+1)+'　');a.href=u;a.target='_blank';a.rel='noopener';d.append(a)}});o.push(el('dt','附件'),d)}$('dd').replaceChildren.apply($('dd'),o);$('st').value=r['狀態'];$('cm').value=r['委託編號'];$('me').value=r['內部備註'];ntf();if(!$('dlg').open)$('dlg').showModal()}
+function ntf(){var on=['已報價','已收件','可領件'].indexOf($('st').value)>=0&&$('st').value!==cur['狀態'];$('ntw').hidden=!on;$('nt').checked=on;$('nte').textContent=cur['Email']}
+$('st').onchange=ntf;
+$('cl').onclick=function(){$('dlg').close()};
+$('ed').onsubmit=function(e){e.preventDefault();err('eerr');$('sv').disabled=true;call('adminSave',[T,cur['預約編號'],{status:$('st').value,commission:$('cm').value,memo:$('me').value,notify:$('nt').checked},cur['更新時間']],function(r){$('sv').disabled=false;if(!r.ok)return err('eerr',r.error);R[R.indexOf(cur)]=r.row;draw();if(r.mailed===false){open_(r.row);return err('eerr','已儲存，但通知信沒有寄出，請自行聯絡客戶。')}$('dlg').close();if(r.mailed)$('cnt').textContent='已儲存，並已寄信通知 '+r.row['Email']+'。'},function(m){$('sv').disabled=false;err('eerr',m)})};
+</script></body></html>
