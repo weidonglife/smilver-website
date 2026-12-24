@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預約詢價｜唯校中心</title>
+<meta name="description" content="線上填寫儀器與校正需求，取得唯校中心的報價。">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+[hidden]{display:none!important}
+button:disabled{opacity:.6;cursor:wait!important}
+textarea:focus-visible{outline:3px solid #F68712;outline-offset:3px}
+body{margin:0}
+a{color:#A81219}a:hover{color:#5E1D28}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F68712;outline-offset:3px}
+</style>
+</head>
+<body>
+<div style="container-type: inline-size; background: #ffffff; color: #2B1418; font-family: 'Noto Sans TC', sans-serif; font-size: 17px; line-height: 1.75">
+<header style="background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="index.html" style="display: block"><img src="assets/logo.svg" alt="唯校中心有限公司 SMILE VERIFICATION" style="display: block; width: 245px; height: 48px"></a>
+<nav aria-label="主要導覽" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px; font-weight: 500">
+<a href="services.html" style="color: #2B1418; text-decoration: none; padding: 10px 0">校正服務</a>
+<a href="laboratory.html" style="color: #2B1418; text-decoration: none; padding: 10px 0">實驗室與品質</a>
+<a href="track.html" style="color: #2B1418; text-decoration: none; padding: 10px 0">進度查詢</a>
+<a href="contact.html" style="color: #2B1418; text-decoration: none; padding: 10px 0">聯絡我們</a>
+<a href="en/" lang="en" style="color: #A81219; text-decoration: none; padding: 10px 4px">EN</a>
+<a href="request.html" style="background: #C4161D; color: #ffffff; text-decoration: none; padding: 10px 22px; border-radius: 4px">預約詢價</a>
+</nav>
+</div>
+</header>
+<main>
+<section style="background: #5E1D28; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 48px; line-height: 1.3; font-weight: 700">預約詢價</h1>
+<p style="margin: 0; max-width: 40em; font-size: 19px; color: #F8E3DF">填寫儀器與校正需求，我們會確認可校正的項目後回覆報價。</p>
+</div>
+</section>
+<div id="v-editing">
+<form id="request-form" style="max-width: 860px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 56px">
+<div aria-hidden="true" style="position: absolute; left: -9999px"><label>請勿填寫<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px"><legend style="padding: 0; margin-bottom: 20px; font-size: 26px; font-weight: 700">聯絡資料</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 24px"><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="company">公司名稱</label><input id="company" name="company" maxlength="100" autocomplete="organization" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="person">聯絡人</label><input id="person" name="person" maxlength="50" autocomplete="name" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 24px"><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="phone">電話</label><input id="phone" name="phone" maxlength="40" autocomplete="tel" type="tel" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="email">Email</label><input id="email" name="email" maxlength="120" autocomplete="email" type="email" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 24px"><div style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="address">地址</label><input id="address" name="address" maxlength="200" autocomplete="street-address" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div></div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px"><legend style="padding: 0; margin-bottom: 20px; font-size: 26px; font-weight: 700">儀器資料</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 24px"><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="name">儀器名稱</label><input id="name" name="name" maxlength="100" autocomplete="off" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="brand">廠牌</label><input id="brand" name="brand" maxlength="100" autocomplete="off" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 24px"><div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="model">型號</label><input id="model" name="model" maxlength="100" autocomplete="off" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div><div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="serial">序號</label><input id="serial" name="serial" maxlength="100" autocomplete="off" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div><div style="flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="qty">數量</label><input id="qty" type="number" required min="1" max="999" step="1" style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div></div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px"><legend style="padding: 0; margin-bottom: 20px; font-size: 26px; font-weight: 700">校正需求</legend>
+<div role="group" aria-label="校正項目（可複選）" style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">校正項目（可複選）</span><div style="display: flex; flex-wrap: wrap; gap: 0 32px"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" name="items" value="直流電壓" style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">直流電壓</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" name="items" value="交流電壓" style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">交流電壓</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" name="items" value="直流電流" style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">直流電流</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" name="items" value="交流電流" style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">交流電流</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="checkbox" name="items" value="電阻" style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">電阻</label></div></div>
+<div id="v-needItem" hidden><p role="alert" style="margin: 0; color: #A81219; font-weight: 500">請至少選一個校正項目。</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 24px"><div style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="points">指定校正點或範圍<span style="color: #6E4B50">（選填）</span></label><input id="points" name="points" maxlength="500" autocomplete="off" type="text" style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div></div>
+<div role="group" aria-label="是否需要判定合格或不合格？" style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">是否需要判定合格或不合格？</span><div style="display: flex; flex-wrap: wrap; gap: 0 32px"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="judge" value="no" checked style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">不需要</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="judge" value="yes" style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">需要</label></div></div>
+<div id="v-judge" hidden><div style="display: flex; flex-wrap: wrap; gap: 20px 24px"><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="tol">允收標準</label><input id="tol" name="tol" maxlength="300" autocomplete="off" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div><div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><label for="rule">判定規則</label><input id="rule" name="rule" maxlength="300" autocomplete="off" type="text" required style="box-sizing: border-box; width: 100%; height: 52px; padding: 0 14px; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></div></div></div>
+<div role="group" aria-label="報告是否建議再校日期？" style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">報告是否建議再校日期？</span><div style="display: flex; flex-wrap: wrap; gap: 0 32px"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="recal" value="no" checked style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">不需要</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="recal" value="yes" style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">需要</label></div></div>
+<div role="group" aria-label="送件方式" style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">送件方式</span><div style="display: flex; flex-wrap: wrap; gap: 0 32px"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="ship" value="ship" checked style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">寄送</label><label style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input type="radio" name="ship" value="bring" style="width: 20px; height: 20px; margin: 0; accent-color: #C4161D">親送</label></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="note">備註<span style="color: #6E4B50">（選填）</span></label><textarea id="note" maxlength="2000" rows="4" style="box-sizing: border-box; width: 100%; padding: 12px 14px; resize: vertical; border: 1px solid #94747A; border-radius: 4px; background: #ffffff; color: #2B1418; font: inherit"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="file">附件<span style="color: #6E4B50">（選填）</span></label><input id="file" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" aria-describedby="file-help" style="font: inherit; min-height: 44px; max-width: 100%"><span id="file-help" style="font-size: 15px; color: #6E4B50">最多 3 個，每個 5 MB 以內，格式為 PDF、JPG 或 PNG。</span></div>
+</fieldset>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<label style="display: flex; align-items: flex-start; gap: 12px"><input id="agree" type="checkbox" required style="flex: none; width: 20px; height: 20px; margin: 5px 0 0; accent-color: #C4161D"><span>我已閱讀<a href="privacy.html" target="_blank">個人資料蒐集告知事項（另開視窗）</a>。</span></label>
+<p id="form-error" role="alert" hidden style="margin: 0; color: #A81219; font-weight: 700"></p>
+<button type="submit" id="send" style="border: 0; font-family: inherit; cursor: pointer; background: #C4161D; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 32px; border-radius: 4px">送出需求</button>
+</div>
+</form>
+</div>
+<div id="v-sent" hidden>
+<section role="status" style="max-width: 860px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h2 id="sent-title" tabindex="-1" style="margin: 0; font-size: 38px; line-height: 1.35">已收到您的需求</h2>
+<p style="margin: 0; font-size: 22px">預約編號 <strong id="number"></strong></p>
+<p id="mail-note" style="margin: 0"></p>
+<p style="margin: 0">這不是正式委託，雙方確認報價後才開始校正。</p>
+<button type="button" id="again" style="border: 2px solid #C4161D; border-radius: 4px; background: #ffffff; color: #A81219; font: inherit; font-weight: 700; padding: 10px 26px; cursor: pointer">再填一筆</button>
+</section>
+</div>
+</main>
+<footer style="background: #3D1119; color: #F8E3DF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 44px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; font-size: 15px">
+<img src="assets/logo-reversed.svg" alt="唯校中心有限公司 SMILE VERIFICATION" style="display: block; width: 225px; height: 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px"><a href="privacy.html" style="color: #F8E3DF">個人資料蒐集告知</a><span>唯校中心｜唯修科技集團成員</span></div>
+</div>
+</footer>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
