@@ -10,34 +10,43 @@
 
   var form = $('request-form');
   if (form) {
-    var names = { company: '公司名稱', person: '聯絡人', phone: '電話', email: 'Email', address: '地址', name: '儀器名稱', brand: '廠牌', model: '型號', serial: '序號', qty: '數量', points: '校正點或範圍', tol: '允收標準', rule: '判定規則', note: '備註', items: '校正項目', files: '附件', agree: '個人資料蒐集告知事項' };
+    var names = { service: '服務類型', custcode: '客戶代碼', company: '公司名稱', person: '聯絡人', phone: '電話', email: 'Email', address: '地址', name: '儀器名稱', brand: '廠牌', model: '型號', serial: '序號', qty: '數量', points: '校正點或範圍', tol: '允收標準', rule: '判定規則', note: '需求說明', items: '校正項目', files: '附件', agree: '個人資料蒐集告知事項' };
     var err = $('form-error'), btn = $('send'), judge = function () {
-      var on = form.elements.judge.value === 'yes'; $('v-judge').hidden = !on; $('tol').required = $('rule').required = on;
+      var on = form.elements.judge.value === 'yes'; $('v-judge').hidden = !on; $('tol').required = $('rule').required = on && !$('v-cal').hidden;
     };
-    form.addEventListener('change', function (e) { if (e.target.name === 'judge') judge(); if (e.target.name === 'items') $('v-needItem').hidden = true; });
-    judge();
+    // 儀器資料：2 必填、1 選填、0 不填（要和 Google 程式的 SERVICES 一致）
+    var SV = { '送件校正': [2, ''], '到府校正': [2, ''], '儀器維修': [2, '請說明故障情形。'], '報告補發': [1, '請填寫原報告編號與補發原因。'], '教育研習': [0, '請說明想了解的主題、人數與希望日期。'], '其他需求': [1, '請說明您的需求。'] };
+    var service = function () {
+      var n = form.elements.service.value, inst = SV[n][0], cal = /校正$/.test(n);
+      $('v-inst').hidden = $('v-inst').disabled = !inst; $('inst-opt').hidden = inst !== 1; $('v-cal').hidden = !cal; $('v-ship').hidden = n !== '送件校正';
+      ['name', 'brand', 'model', 'serial', 'qty'].forEach(function (k) { $(k).required = inst === 2; });
+      $('note').required = !cal; $('note-opt').hidden = !cal; $('note-label').textContent = cal ? '備註' : '需求說明';
+      say($('note-help'), SV[n][1]); $('v-needItem').hidden = true; judge();
+    };
+    form.addEventListener('change', function (e) { if (e.target.name === 'judge') judge(); if (e.target.name === 'service') service(); if (e.target.name === 'items') $('v-needItem').hidden = true; });
+    service();
     var readFile = function (f) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok({ name: f.name, data: String(r.result).split(',')[1] || '' }); }; r.onerror = no; r.readAsDataURL(f); }); };
     form.addEventListener('submit', function (e) {
       e.preventDefault(); say(err);
       if (!API) return say(err, '線上預約尚未開通。' + CONTACT);
-      var items = [].slice.call(form.querySelectorAll('[name=items]:checked')).map(function (x) { return x.value; });
-      $('v-needItem').hidden = items.length > 0;
-      if (!items.length) { form.querySelector('[name=items]').focus(); return; }
+      var cal = !$('v-cal').hidden, items = [].slice.call(form.querySelectorAll('[name=items]:checked')).map(function (x) { return x.value; });
+      $('v-needItem').hidden = !cal || items.length > 0;
+      if (cal && !items.length) { form.querySelector('[name=items]').focus(); return; }
       var fs = [].slice.call($('file').files);
       if (fs.length > 3) return say(err, '附件最多 3 個。');
-      if (fs.some(function (f) { return !/\.(pdf|jpe?g|png)$/i.test(f.name); })) return say(err, '附件只接受 PDF、JPG、PNG。');
+      if (fs.some(function (f) { return !/\.(pdf|jpe?g|png|docx?|xlsx?)$/i.test(f.name); })) return say(err, '附件只接受 PDF、JPG、PNG、Word、Excel。');
       if (fs.some(function (f) { return f.size > 5242880 || !f.size; })) return say(err, '每個附件不可超過 5 MB，也不可以是空檔案。');
       btn.disabled = true; btn.textContent = '傳送中…';
       Promise.all(fs.map(readFile)).then(function (files) {
         var d = { action: 'book', items: items, files: files, agree: $('agree').checked, website: form.elements.website.value };
-        ['company', 'person', 'phone', 'email', 'address', 'name', 'brand', 'model', 'serial', 'qty', 'points', 'note', 'tol', 'rule'].forEach(function (k) { d[k] = $(k).value; });
-        ['judge', 'recal', 'ship'].forEach(function (k) { d[k] = form.elements[k].value; });
+        ['custcode', 'company', 'person', 'phone', 'email', 'address', 'name', 'brand', 'model', 'serial', 'qty', 'points', 'note', 'tol', 'rule'].forEach(function (k) { d[k] = $(k).value; });
+        ['service', 'judge', 'recal', 'ship'].forEach(function (k) { d[k] = form.elements[k].value; });
         return post(d);
       }).then(function (r) {
         if (r.ok) {
           $('number').textContent = r.number;
           $('mail-note').textContent = r.mailed ? '確認信已寄到您的 Email，信中有查詢進度需要的客戶代碼。' : '確認信沒有寄出。我們會主動與您聯絡，並提供客戶代碼。';
-          $('v-editing').hidden = true; $('v-sent').hidden = false; form.reset(); judge(); $('sent-title').focus(); return;
+          $('v-editing').hidden = true; $('v-sent').hidden = false; form.reset(); service(); $('sent-title').focus(); return;
         }
         say(err, r.error === 'INVALID' ? '「' + (names[r.field] || '資料') + '」的內容不正確，請修改後再送出。' : r.error === 'BUSY' ? '目前送出人數較多，請稍後再試。' : '系統暫時無法處理。' + CONTACT);
         if (r.field && $(r.field)) $(r.field).focus();
